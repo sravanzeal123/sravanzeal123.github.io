@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sravan Kumar Talari portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio of a Forward Deployed Engineer working on real-time calling, video and mobile systems. Visitors follow an animated illustrated character narrating a career journey chapter by chapter, read case studies, browse a filterable grid of shipped App Store apps laid out as problem, approach and result, see an animated, clickable diagram of a door intercom call path with moving signals, count-up figures and sections that slide in on scroll, and browse a career timeline and an AI agent capstone. Cobalt and white engineering datasheet look, like a developer portfolio or case study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4a5068,#a7aec6);
+--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--pale:light-dark(#eef2ff,#121a36);--line:light-dark(#d7def5,#26305a);
+--hot:#ff4a1c;--card:light-dark(#ffffff,#0f1428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:"Space Grotesk";font-size:18px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:#ffffff22;outline:none}
+/* hero */
+.hero{background:var(--co);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);margin-top:18px;max-width:34em;color:#dfe6ff}
+.role{display:inline-block;background:#fff;color:var(--co);font-weight:600;padding:6px 12px;border-radius:6px;margin-bottom:18px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.solid{background:#fff;color:var(--co)}
+.btn:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.diagram{background:#0b2db0;border-radius:18px;padding:12px;box-shadow:0 30px 60px -30px #000a}
+.diagram svg{display:block;width:100%;height:auto}
+.hint{font-size:13.5px;color:#c9d4ff;margin:10px 6px 2px;min-height:3.2em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1px solid #ffffff40}
+.figs div{padding:18px 16px 4px 0}
+.figs strong{display:block;font-family:"Space Grotesk";font-size:clamp(30px,3.6vw,44px);line-height:1}
+.figs span{font-size:14px;color:#dfe6ff}
+/* section heads */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:36em}
+/* method */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps div{padding:18px 18px 18px 0;border-top:4px solid var(--co2)}
+.steps div:last-child{border-top-color:var(--hot)}
+.steps b{font-family:"Space Grotesk";font-size:20px;display:block;margin-bottom:6px}
+.steps p{font-size:15px;color:var(--mute)}
+/* cases */
+.pale{background:var(--pale)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.case.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.case .tag{font-size:13.5px;color:var(--co2);font-weight:600}
+.pr{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 12px;font-size:15.5px}
+.pr dt{font-weight:600;color:var(--mute)}
+.pr dd{margin:0}
+.result{font-family:"Space Grotesk";font-size:clamp(24px,2.6vw,32px);color:var(--co2);line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--pale);border:1px solid var(--line)}
+.proof{border:1.5px dashed var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.proof i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--co);display:grid;place-items:center}
+.proof i::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.fl6{margin:8px 0 0;padding-left:18px;font-size:14.5px}.fl6 li{margin:2px 0}
+.case[hidden],.app[hidden]{display:none}
+.app.in{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+/* capstone */
+.cap{background:#0b0d14;color:#eef1fb}
+.cap .head p{color:#a7aec6}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 28px}
+.flow div{background:#151a2e;border:1px solid #2a3256;border-radius:12px;padding:16px;position:relative}
+.flow div b{display:block;font-family:"Space Grotesk";font-size:17px;margin-bottom:4px;color:#fff}
+.flow div p{font-size:14px;color:#a7aec6}
+.flow div.ai{background:var(--co);border-color:var(--co)}
+.flow div.ai p{color:#dfe6ff}
+.capgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.capgrid h3{color:#fff;margin-bottom:8px;font-size:18px}
+.capgrid p,.capgrid li{color:#c3c9de;font-size:15px}
+.capgrid ul{margin:0;padding-left:18px}
+.status{display:inline-flex;align-items:center;gap:8px;background:#ff4a1c22;color:#ffb39f;border:1px solid #ff4a1c66;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot)}
+/* timeline */
+.tl{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.row .who b{display:block;font-weight:600}
+.row .who span{font-size:14px;color:var(--mute)}
+.track{position:relative;height:40px;background:var(--pale);border-radius:8px}
+.bar{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--co);color:#fff;font-size:13.5px;font-weight:500;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.bar.now{background:var(--hot)}
+.bar.learn{background:repeating-linear-gradient(135deg,var(--co2) 0 8px,transparent 8px 14px);color:var(--ink);border:2px solid var(--co2)}
+.years{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;font-size:13px;color:var(--mute)}
+.years div:last-child{display:flex;justify-content:space-between}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:44px}
+.skills h3{font-size:17px;margin-bottom:8px}
+.skills p{font-size:15px;color:var(--mute)}
+/* contact */
+.contact{background:var(--co);color:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#dfe6ff;margin-top:12px;max-width:34em}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0;font-size:16px}
+.contact dt{color:#c9d4ff}.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){
+ .hero .top,.contact .in,.case.wide{grid-template-columns:minmax(0,1fr)}
+ .steps,.flow{grid-template-columns:minmax(0,1fr)}
+ .steps div{padding:14px 0}
+ .capgrid,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .cases,.capgrid,.skills{grid-template-columns:minmax(0,1fr)}
+ .row,.years{grid-template-columns:minmax(0,1fr);gap:4px}
+ .years div:first-child{display:none}
+ .pr{grid-template-columns:minmax(0,1fr);gap:2px}
+ .pr dd{margin-bottom:8px}
+ nav b{display:none}
+}
+.pkt{offset-rotate:0deg}
+/* journey */
+.jr{background:linear-gradient(180deg,var(--pale),var(--bg))}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stage{position:sticky;top:76px;border-radius:24px;background:radial-gradient(circle at 50% 42%,#3e66f0,#1240e0 55%,#0a2aa6);color:#fff;padding:18px;overflow:hidden}
+.stage .yr{position:absolute;right:16px;top:6px;font-family:"Space Grotesk";font-weight:700;font-size:clamp(56px,8vw,96px);color:#ffffff1f;line-height:1}
+.stage svg{display:block;width:100%;max-height:52vh;height:auto;position:relative}
+.bub{position:relative;background:#fff;color:#0b0d14;border-radius:16px;padding:14px 16px;font-size:16px;min-height:5.6em;margin-bottom:10px;box-shadow:0 14px 30px -18px #000}
+.bub::after{content:"";position:absolute;left:50%;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0;margin-left:-10px}
+.bub b{display:block;font-family:"Space Grotesk";color:var(--co);font-size:14px;margin-bottom:2px}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.ctl button{font:inherit;font-weight:600;min-width:44px;min-height:44px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;padding:0 14px}
+.ctl button:hover{background:#fff;color:var(--co)}.ctl button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#ffffff55;transition:background .3s,transform .3s}.dots i.on{background:#fff;transform:scale(1.3)}
+.chs{display:grid;gap:18px;padding-bottom:min(20vh,200px)}
+.ch{border-left:4px solid var(--line);padding:18px 0 18px 22px;cursor:pointer;transition:border-color .3s,opacity .3s;min-height:min(30vh,300px);display:flex;flex-direction:column;justify-content:center}
+.ch.on{border-left-color:var(--hot)}
+.ch .y{font-family:"Space Grotesk";font-weight:700;color:var(--co2);font-size:15px}
+.ch h3{margin:4px 0 8px;font-size:clamp(22px,2.4vw,28px)}
+.ch p{color:var(--mute)}
+#me .eye{transform-box:fill-box;transform-origin:center}
+#me .arm{transform-box:view-box;transform-origin:226px 214px}
+@keyframes blinkE{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes breathe{50%{transform:translateY(-4px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-24deg)}40%,80%{transform:rotate(-8deg)}}
+@keyframes propIn{from{opacity:0;transform:translateY(20px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:no-preference){
+ #me .eye{animation:blinkE 4s infinite}
+ #me .bod{animation:breathe 3.2s ease-in-out infinite}
+ #me .arm.go{animation:wave 1.4s ease-in-out}
+ #me .jump{animation:hop .5s ease-out}
+ #prop>g{transform-box:fill-box;transform-origin:center;animation:propIn .55s cubic-bezier(.2,1.4,.4,1) both}
+ #prop .flt{animation:float 3s ease-in-out infinite}
+}
+@media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}.stage{position:sticky;top:64px;z-index:2;padding:12px}.stage svg{max-height:22vh}.bub{font-size:15px;min-height:4.8em}.ch{min-height:auto}.chs{padding-bottom:0}}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.app .top2{display:flex;gap:14px;align-items:center}
+.ico{flex:none;width:58px;height:58px;border-radius:15px;display:grid;place-items:center;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:21px;box-shadow:inset 0 2px 0 #ffffff55,inset 0 -6px 12px #0003,0 10px 18px -10px #0008}
+.app h3{font-size:18px}
+.app .cat{font-size:13px;color:var(--co2);font-weight:600}
+.app p{font-size:15px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.links a,.links span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none}
+.links a{background:var(--co);color:#fff}.links a:hover{background:var(--hot)}.links a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.links span{border:1.5px dashed var(--line);color:var(--mute)}
+.bigc{font-family:"Space Grotesk";font-weight:700;font-size:clamp(64px,9vw,120px);line-height:.9;color:var(--co2)}
+@media(prefers-reduced-motion:no-preference){
+ .app{transition:transform .25s,box-shadow .25s}
+ .app:hover{transform:translateY(-5px);box-shadow:0 20px 40px -26px #1240e099}
+ .app:hover .ico{transform:rotate(-8deg) scale(1.08)}
+ .ico{transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes blink{0%,60%{opacity:1}70%,100%{opacity:.2}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes shake{0%,30%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-3deg)}10%,20%{transform:rotate(3deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ff4a1c00}50%{box-shadow:0 0 0 6px #ff4a1c40}}
+@keyframes lit{0%,15%{background:#2a3a7a;border-color:#7d9bff}25%,100%{background:#151a2e;border-color:#2a3256}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero .top>div>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+ .hero .top>div>*:nth-child(2){animation-delay:.12s}.hero .top>div>*:nth-child(3){animation-delay:.24s}.hero .top>div>*:nth-child(4){animation-delay:.36s}
+ .diagram{animation:pop 1s .2s cubic-bezier(.2,.7,.2,1) both}
+ .figs div{animation:up .7s both}.figs div:nth-child(2){animation-delay:.1s}.figs div:nth-child(3){animation-delay:.2s}.figs div:nth-child(4){animation-delay:.3s}
+ .figs div{animation-delay:calc(.5s + var(--d,0s))}
+ .ln{animation:flow 1.6s linear infinite}
+ .rp{transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}.rp2{animation-delay:1s}
+ .led{animation:blink 1.4s steps(1) infinite}.led:nth-of-type(2n){animation-delay:.5s}
+ .fl{animation:float 4s ease-in-out infinite}.fl2{animation-delay:2s}
+ .ph{transform-box:fill-box;transform-origin:50% 90%;animation:shake 3s ease-in-out infinite}
+ .ai-p{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+ .status::before{animation:blink 1.2s steps(1) infinite}
+ .flow div{animation:lit 5s linear infinite}
+ .flow div:nth-child(2){animation-delay:1s}.flow div:nth-child(3){animation-delay:2s}.flow div:nth-child(4){animation-delay:3s}.flow div:nth-child(5){animation-delay:4s}
+ .flow div.ai{animation:glow 2s ease-in-out infinite}
+ .case{transition:transform .25s,box-shadow .25s,border-color .25s}
+ .case:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px #1240e080;border-color:var(--co2)}
+ .case.in{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+ .proof i{animation:bob 2s ease-in-out infinite}
+ .btn{transition:transform .2s,background .2s,color .2s}.btn:hover{transform:translateY(-2px)}.btn:not(.solid):hover{background:#fff;color:var(--co)}
+ .js .rv{opacity:.15;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .js .rv.on{opacity:1;transform:none}
+ .js .bar{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .js .tl.on .bar{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pkt{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="in">
+ <b>Sravan Kumar Talari</b>
+ <div class="scroll">
+  <a href="#journey">Journey</a><a href="#work">Case studies</a><a href="#apps">Apps</a><a href="#method">How I work</a><a href="#capstone">AI agent</a><a href="#career">Career</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in top">
+ <div>
+  <span class="role">Forward Deployed Engineer · AI Solutions Engineer</span>
+  <h1>I sit with the customer, find the real problem, and ship the fix to production.</h1>
+  <p class="lead">10+ years building real-time calling, video and mobile products. Since 2024 I've been embedded onsite with an enterprise building-access company in Germany, turning door intercoms into phone calls that just work. Now bringing the same delivery habits to LLM integrations and AI agents.</p>
+  <div class="cta">
+   <a class="btn solid" href="#work">See the proof</a>
+   <a class="btn" href="https://www.linkedin.com/in/sravanzeal/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+ </div>
+ <figure class="diagram" style="margin:0">
+  <svg id="net" viewBox="0 0 640 400" role="img" aria-labelledby="dgt">
+   <title id="dgt">Diagram of a door intercom call: a visitor presses the door panel, the call travels over SIP and WebRTC through a signalling server to the resident's phone, with an AI agent watching call health.</title>
+   <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5cff"/><stop offset="1" stop-color="#0a2aa6"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb6ff"/><stop offset="1" stop-color="#3e66f0"/></linearGradient>
+   </defs>
+   <!-- links -->
+   <path class="ln" id="p1" d="M150 210 C 220 210, 240 140, 320 140" fill="none" stroke="#7d9bff" stroke-width="3" stroke-dasharray="6 6"/>
+   <path class="ln" id="p2" d="M320 140 C 400 140, 420 210, 492 210" fill="none" stroke="#7d9bff" stroke-width="3" stroke-dasharray="6 6"/>
+   <path id="p3" d="M150 250 C 260 330, 380 330, 492 250" fill="none" stroke="#ffffff" stroke-width="4"/>
+   <path d="M320 168 L320 262" stroke="#ff4a1c" stroke-width="2.5" stroke-dasharray="3 5" class="ln"/>
+   <!-- door panel -->
+   <g class="hop fl" data-k="door" tabindex="0" role="button" aria-label="Door panel">
+    <ellipse cx="100" cy="352" rx="60" ry="8" fill="#061c75"/>
+    <rect x="58" y="110" width="84" height="236" rx="12" fill="#0d1a4d"/>
+    <rect x="64" y="114" width="78" height="230" rx="10" fill="#c9d1e8"/>
+    <rect x="64" y="114" width="10" height="230" rx="5" fill="#eef2ff"/>
+    <circle cx="103" cy="150" r="18" fill="#0b0d14"/><circle cx="103" cy="150" r="9" fill="#1f3bb3"/><circle cx="99" cy="146" r="3" fill="#cfe0ff"/>
+    <rect x="80" y="182" width="46" height="34" rx="4" fill="#0b0d14"/><rect x="84" y="186" width="38" height="26" rx="2" fill="#2b5cff"/>
+    <g fill="#8a93ad"><circle cx="88" cy="236" r="4"/><circle cx="103" cy="236" r="4"/><circle cx="118" cy="236" r="4"/><circle cx="88" cy="252" r="4"/><circle cx="103" cy="252" r="4"/><circle cx="118" cy="252" r="4"/></g>
+    <circle class="rp" cx="103" cy="296" r="20" fill="none" stroke="#ff4a1c" stroke-width="3"/><circle class="rp rp2" cx="103" cy="296" r="20" fill="none" stroke="#ff4a1c" stroke-width="3"/><circle cx="103" cy="296" r="20" fill="#ff4a1c"/><circle cx="103" cy="296" r="20" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M95 296 q8 -10 16 0" stroke="#fff" stroke-width="3" fill="none"/>
+    <text x="100" y="92" fill="#fff" font-family="Space Grotesk" font-size="16" font-weight="600" text-anchor="middle">Door panel</text>
+   </g>
+   <!-- server -->
+   <g class="hop" data-k="sip" tabindex="0" role="button" aria-label="Signalling server">
+    <rect x="270" y="92" width="100" height="72" rx="10" fill="url(#g1)" stroke="#9fb6ff" stroke-width="1.5"/>
+    <rect x="282" y="106" width="76" height="10" rx="3" fill="#0b2db0"/><circle class="led" cx="350" cy="111" r="3" fill="#7dffb0"/>
+    <rect x="282" y="124" width="76" height="10" rx="3" fill="#0b2db0"/><circle class="led" cx="350" cy="129" r="3" fill="#7dffb0"/>
+    <rect x="282" y="142" width="76" height="10" rx="3" fill="#0b2db0"/><circle class="led" cx="350" cy="147" r="3" fill="#ff4a1c"/>
+    <text x="320" y="78" fill="#fff" font-family="Space Grotesk" font-size="16" font-weight="600" text-anchor="middle">SIP / signalling</text>
+   </g>
+   <!-- AI agent -->
+   <g class="hop" data-k="ai" tabindex="0" role="button" aria-label="AI agent">
+    <circle class="ai-p" cx="320" cy="292" r="30" fill="none" stroke="#ff4a1c" stroke-width="3"/><circle cx="320" cy="292" r="30" fill="#ff4a1c"/>
+    <circle cx="320" cy="292" r="30" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M306 292 h6 l4 -10 l6 20 l4 -10 h8" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <text x="320" y="345" fill="#fff" font-family="Space Grotesk" font-size="15" font-weight="600" text-anchor="middle">AI call-health agent</text>
+   </g>
+   <!-- phone -->
+   <g class="hop fl fl2" data-k="phone" tabindex="0" role="button" aria-label="Resident's phone">
+    <ellipse cx="540" cy="352" rx="56" ry="8" fill="#061c75"/>
+    <g class="ph"><rect x="490" y="104" width="104" height="244" rx="20" fill="#0b0d14"/>
+    <rect x="497" y="114" width="90" height="224" rx="14" fill="url(#gl)"/>
+    <rect x="525" y="118" width="34" height="8" rx="4" fill="#0b0d14"/>
+    <circle cx="542" cy="186" r="26" fill="#c9d1e8"/><circle cx="542" cy="178" r="10" fill="#4a5068"/><path d="M524 202 q18 -20 36 0" fill="#4a5068"/>
+    <text x="542" y="236" fill="#0b0d14" font-family="Inter" font-size="12" font-weight="600" text-anchor="middle">Front door</text>
+    <text x="542" y="252" fill="#0b0d14" font-family="Inter" font-size="11" text-anchor="middle">HD video · live</text>
+    <circle cx="518" cy="304" r="15" fill="#ff4a1c"/><circle cx="566" cy="304" r="15" fill="#18c47a"/>
+    <rect x="512" y="302" width="12" height="4" rx="2" fill="#fff"/>
+    <path d="M560 304 l4 4 l8 -8" stroke="#fff" stroke-width="3" fill="none"/></g>
+    <text x="542" y="92" fill="#fff" font-family="Space Grotesk" font-size="16" font-weight="600" text-anchor="middle">Resident app</text>
+   </g>
+   <text x="168" y="128" fill="#c9d4ff" font-family="Inter" font-size="12.5">SIP INVITE · SDP</text>
+   <text x="320" y="388" fill="#fff" font-family="Inter" font-size="12.5" font-weight="600" text-anchor="middle">RTP media · WebRTC / ICE</text>
+   <circle class="pkt" r="6" fill="#fff" style="offset-path:path('M150 210 C 220 210, 240 140, 320 140')"/>
+   <circle class="pkt" r="6" fill="#fff" style="offset-path:path('M320 140 C 400 140, 420 210, 492 210')"/>
+   <circle class="pkt" r="7" fill="#ff4a1c" style="offset-path:path('M150 250 C 260 330, 380 330, 492 250')"/>
+  </svg>
+  <p class="hint" id="hint">Tap any part of the call path to see what I built there.</p>
+ </figure>
+</div>
+<div class="in figs">
+ <div><strong data-n="200" data-pre="&lt;" data-suf=" ms">&lt;200 ms</strong><span>HD voice latency, door to phone</span></div>
+ <div><strong data-n="60" data-pre="−" data-suf="%">−60%</strong><span>call-quality support tickets</span></div>
+ <div><strong data-n="14">14</strong><span>apps shipped to real users</span></div>
+ <div><strong data-n="500" data-suf="+">500+</strong><span>business customers on a cloud phone system I built</span></div>
+</div>
+</header>
+
+
+<section class="band jr" id="journey"><div class="in">
+ <div class="head"><h2>My journey, told by me</h2><p>From electrical engineering in Hyderabad to the customer's office in Germany. Scroll, tap a chapter, or use the arrows.</p></div>
+ <div class="jgrid">
+  <div class="stage" aria-live="polite">
+   <div class="yr" id="jyr">2011</div>
+   <div class="bub" id="bub"><b id="bubt">Hi, I'm Sravan</b><span id="bubx"></span></div>
+   <svg id="me" viewBox="0 0 320 360" role="img" aria-label="Illustrated character of Sravan">
+    <defs>
+     <radialGradient id="sk" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#e0aa82"/><stop offset=".55" stop-color="#b57a52"/><stop offset="1" stop-color="#7a4b30"/></radialGradient>
+     <linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#e9eeff"/><stop offset="1" stop-color="#aebcf0"/></linearGradient>
+     <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3340"/><stop offset="1" stop-color="#0f0c12"/></linearGradient>
+     <linearGradient id="pt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3150"/><stop offset="1" stop-color="#141828"/></linearGradient>
+     <radialGradient id="ar" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="#d49b72"/><stop offset="1" stop-color="#8a5a3a"/></radialGradient>
+    </defs>
+    <ellipse cx="160" cy="344" rx="92" ry="11" fill="#061c75" opacity=".55"/>
+    <g class="all">
+    <g class="bod">
+     <rect x="128" y="262" width="26" height="74" rx="10" fill="url(#pt)"/><rect x="166" y="262" width="26" height="74" rx="10" fill="url(#pt)"/>
+     <path d="M120 338 q0 -12 14 -12 h22 v16 h-36z" fill="#f4f4f4"/><path d="M164 342 v-16 h22 q14 0 14 12 v4z" fill="#f4f4f4"/>
+     <path d="M98 282 Q96 206 160 200 Q224 206 222 282 Q190 294 160 294 Q130 294 98 282Z" fill="url(#hd)"/>
+     <path d="M190 206 Q224 214 222 282 Q206 288 190 290Z" fill="#8c9ddd" opacity=".5"/>
+     <path d="M140 202 L160 232 L180 202" fill="none" stroke="#c7d1f5" stroke-width="4"/>
+     <rect x="146" y="246" width="28" height="18" rx="4" fill="#1240e0"/><text x="160" y="259" font-family="Space Grotesk" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">FDE</text>
+     <path d="M100 216 Q82 250 92 290" stroke="url(#hd)" stroke-width="22" stroke-linecap="round" fill="none"/>
+     <circle cx="92" cy="292" r="11" fill="url(#ar)"/>
+     <g class="arm" id="arm"><path d="M220 216 Q246 196 252 164" stroke="url(#hd)" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="253" cy="152" r="12" fill="url(#ar)"/></g>
+     <rect x="148" y="178" width="24" height="26" rx="8" fill="#9a6544"/>
+     <circle cx="106" cy="136" r="11" fill="#a9714b"/><circle cx="214" cy="136" r="11" fill="#9a6544"/>
+     <ellipse cx="160" cy="132" rx="54" ry="58" fill="url(#sk)"/>
+     <path d="M104 126 Q100 70 160 68 Q222 68 216 128 Q210 104 194 96 Q170 108 136 98 Q114 104 104 126Z" fill="url(#hr)"/>
+     <path d="M130 84 Q160 72 190 82" stroke="#5a5064" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <path d="M126 118 q12 -7 24 0" stroke="#1a1216" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M170 118 q12 -7 24 0" stroke="#1a1216" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+     <g class="eye"><ellipse cx="138" cy="134" rx="7" ry="9" fill="#1a1216"/><circle cx="141" cy="130" r="2.6" fill="#fff"/></g>
+     <g class="eye"><ellipse cx="182" cy="134" rx="7" ry="9" fill="#1a1216"/><circle cx="185" cy="130" r="2.6" fill="#fff"/></g>
+     <path d="M160 140 q-5 12 2 14" stroke="#8a5434" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M142 162 Q160 178 178 162" stroke="#5a2a1a" stroke-width="4" fill="#fff" stroke-linecap="round"/>
+     <ellipse cx="126" cy="152" rx="8" ry="5" fill="#e07a6a" opacity=".3"/><ellipse cx="194" cy="152" rx="8" ry="5" fill="#e07a6a" opacity=".3"/>
+    </g>
+    </g>
+    <g id="prop"></g>
+   </svg>
+   <div class="ctl"><button id="jprev" aria-label="Previous chapter">←</button><div class="dots" id="dots"></div><button id="jnext" aria-label="Next chapter">→</button></div>
+  </div>
+  <div class="chs" id="chs"></div>
+ </div>
+</div></section>
+<section class="band" id="method"><div class="in">
+ <div class="head"><h2>How I work with a customer</h2><p>The same five moves on every engagement, whether it's a door intercom, a camera app or an AI workflow.</p></div>
+ <div class="steps">
+  <div><b>Discover</b><p>Sit with users and stakeholders, map the real workflow, write down what "working" means.</p></div>
+  <div><b>Scope</b><p>Turn it into modules and features with owners. One recent discovery: 8 modules, 28 features.</p></div>
+  <div><b>Prototype</b><p>Prove the hardest part first, usually latency, connectivity or a model's accuracy.</p></div>
+  <div><b>Ship</b><p>Production code, CI/CD, store releases and docs the client's team can run without me.</p></div>
+  <div><b>Own it</b><p>Stay on the hook in production: watch metrics, read logs, fix the field issues.</p></div>
+ </div>
+</div></section>
+
+<section class="band pale" id="work"><div class="in">
+ <div class="head">
+  <h2>Case studies</h2>
+  <div class="filters" role="group" aria-label="Filter case studies">
+   <button id="f-all" data-f="all" aria-pressed="true">All</button>
+   <button id="f-rt" data-f="rt" aria-pressed="false">Real-time &amp; IoT</button>
+   <button id="f-ai" data-f="ai" aria-pressed="false">AI</button>
+   <button id="f-fde" data-f="fde" aria-pressed="false">Discovery &amp; delivery</button>
+   <button id="f-mob" data-f="mob" aria-pressed="false">Mobile &amp; web</button>
+  </div>
+ </div>
+ <div class="cases" id="cases"></div>
+</div></section>
+
+
+<section class="band" id="apps"><div class="in">
+ <div class="head"><div style="display:flex;align-items:end;gap:18px;flex-wrap:wrap"><span class="bigc" id="appn">14</span><h2>apps shipped to real users</h2></div><p>Not mock-ups. Every one of these went through release and into real users' hands. Where an app is still live, tap the link and try it.</p></div>
+ <div class="filters" role="group" aria-label="Filter apps" id="af" style="margin-bottom:22px"></div>
+ <div class="apps" id="appl"></div>
+</div></section>
+<section class="band cap" id="capstone"><div class="in">
+ <div class="head">
+  <div><span class="status">Building now</span><h2 style="margin-top:14px">Capstone: an AI agent that tells you why a call failed</h2></div>
+  <p>Ten years of debugging SIP and WebRTC by reading logs, turned into a deployable agent. Live demo and repo go here when it ships.</p>
+ </div>
+ <div class="flow">
+  <div><b>Call logs in</b><p>SIP traces, ICE candidates, RTP stats uploaded or streamed from a device.</p></div>
+  <div><b>Parse</b><p>Python tools extract the SIP dialog, SDP offers and candidate pairs.</p></div>
+  <div class="ai"><b>Claude agent</b><p>Calls those tools, reasons over the timeline, cites the exact log lines.</p></div>
+  <div><b>Diagnosis</b><p>"ICE failed: only mDNS host candidates, no TURN relay offered."</p></div>
+  <div><b>Fix ticket</b><p>Suggested fix and a ready-to-file ticket for the field team.</p></div>
+ </div>
+ <div class="capgrid">
+  <div><h3>Why this one</h3><p>It is the job of a Forward Deployed Engineer in one tool: take a customer's messy real-world problem and close it with software plus AI, in a domain I already know deeply.</p></div>
+  <div><h3>Stack</h3><ul><li>Python, FastAPI, Claude API with tool use</li><li>AWS Lambda + S3, deployed with GitHub Actions</li><li>SQL store of past incidents for retrieval</li><li>React front end for upload and results</li></ul></div>
+  <div><h3>What I'll publish</h3><ul><li>Live demo with sample call logs</li><li>Public repo with an eval set of failed calls</li><li>Accuracy on that eval set, measured, not guessed</li><li>2-minute walkthrough video</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="career"><div class="in">
+ <div class="head"><h2>Career</h2><p>Employed full-time by Bluelegos Technologies and deployed onsite to the client in Germany since August 2024.</p></div>
+ <div class="years"><div></div><div><span>2015</span><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div></div>
+ <div class="tl" id="tl"></div>
+ <div class="skills">
+  <div><h3>Customer delivery</h3><p>Discovery workshops, requirements, solution architecture, onsite client work in Germany, Agile and Scrum.</p></div>
+  <div><h3>Real-time and IoT</h3><p>VoIP and SIP (PJSIP), WebRTC, WHEP, SDP, ICE and mDNS, Socket.IO, intercom and door-access hardware.</p></div>
+  <div><h3>AI and LLMs</h3><p>LLM integration, AI agents and tool use, Claude Code and subagents. Certified: Claude Code in Action, Claude 101.</p></div>
+  <div><h3>Apps and front end</h3><p>iOS (Swift, SwiftUI, Objective-C), Flutter, React Native, React, TypeScript, PWAs.</p></div>
+  <div><h3>Cloud and data</h3><p>Python, SQL, AWS and DevOps (in training), GitLab CI, Fastlane, Firebase.</p></div>
+  <div><h3>Security</h3><p>OWASP Mobile Top 10, certificate pinning, OAuth 2.0 and JWT, secure storage.</p></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+ <div>
+  <h2>Have a customer problem that needs an engineer in the room?</h2>
+  <p>Open to Forward Deployed Engineer and AI Solutions Engineer roles in Germany, the EU or remote. EU Blue Card eligible, German A1 and learning.</p>
+ </div>
+ <dl>
+  <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sravanzeal/" target="_blank" rel="noopener">linkedin.com/in/sravanzeal</a></dd>
+  <dt>Email</dt><dd>sravan150694@gmail.com</dd>
+  <dt>Based</dt><dd>Hyderabad and Germany (onsite)</dd>
+  <dt>Languages</dt><dd>English, Telugu, Hindi, German A1</dd>
+ </dl>
+</div></section>
+
+<footer>Client names on consulting work are withheld by agreement. Figures are from shipped work; open slots are marked until the evidence is published.</footer>
+
+<script>
+{
+const C=[
+ {f:['rt','fde'],w:1,tag:'Onsite in Germany · building access · 2024 to now',t:'Door intercom calls that ring the resident\'s phone, reliably',
+  p:'Video intercoms and door-entry devices had to place HD calls to residents\' iOS and Android phones. Call quality was the top source of support tickets.',
+  d:'Designed and built a PJSIP-based VoIP module shared across both platforms, tuned codecs and media negotiation, and integrated 10+ native device capabilities. Worked embedded with the client\'s product and hardware teams, from requirements to production.',
+  r:'<200 ms voice, −60% call-quality tickets',
+  s:['PJSIP','SIP / SDP','iOS','Android','React Native','Native SDKs'],
+  pf:'Demo video of a door-to-phone call (shared with the client\'s approval, or recreated on a test rig).'},
+ {f:['ai','fde'],w:1,tag:'Onsite in Germany · AI · in progress',t:'An AI agent for the installer support hotline',
+  p:'Installer support was phone-only with fixed hours, and the same questions on programming, wiring and replacement parts came in every day.',
+  d:'Scoped a phased AI support programme with a measurable target for each phase: answer accuracy, call deflection and handle time. Designed a German-first agent with tools for symptom diagnosis, article and compatibility lookup, and a deterministic wiring calculator so the model never does the arithmetic. Built the structured knowledge base from the company\'s public manuals, FAQ and product data, plus an eval set from real FAQ symptoms. EU-hosted, with GDPR and EU AI Act guardrails.',
+  r:'1,412 products covered, hotline pilot next',
+  s:['AI agents','Tool use','Knowledge base','Evals','GDPR / EU AI Act','German'],
+  pf:'Architecture diagram and a sample German support conversation.'},
+ {f:['rt','fde'],tag:'Onsite in Germany · live video',t:'Door-camera video froze for every viewer. I found six reasons why.',
+  p:'Live door-camera video froze for every viewer at once.',
+  d:'Traced it through a C/GStreamer RTSP-to-WHEP relay and fixed all six stacked faults. Added a single health line for operations and wrote the team post-mortem.',
+  li:['A throughput counter under-reporting traffic by about 2,000×','A per-viewer buffer smaller than one 1440p keyframe','Stale keyframes replayed to joining viewers','A video track described twice, so encryption rejected the stream','One viewer\'s error restarting the shared camera feed','Blocking work on the shared streaming thread'],
+  r:'6 stacked faults found and fixed',
+  s:['WebRTC','WHEP','GStreamer','C','RTSP'],
+  pf:'Before and after stream recording, and the post-mortem summary.'},
+ {f:['rt'],tag:'Onsite in Germany · embedded Linux',t:'Network changes without rebooting the camera',
+  p:'Changing the IP or network settings on the IP camera meant rebooting the device.',
+  d:'Made IP and network changes apply live on the Buildroot-based camera, with no reboot.',
+  r:'Network changes now apply live',
+  s:['Buildroot','Embedded Linux','Networking'],
+  pf:'Short clip of a live network change.'},
+ {f:['rt'],tag:'Consulting · home video streaming',t:'Calls that failed on some home networks now connect',
+  p:'A home-streaming app\'s calls dropped or never connected on certain networks.',
+  d:'Rebuilt the call flow end to end and traced the failures to ICE candidate gathering with mDNS-obfuscated host addresses, then fixed candidate handling so peers could find each other.',
+  r:'Root cause found and fixed',s:['WebRTC','ICE','mDNS','Call flow'],pf:'Before and after connection logs, anonymised.'},
+ {f:['rt','mob'],tag:'Consulting · camera app',t:'Cutting live-view lag in a Flutter camera app',
+  p:'Live camera view inside a WebView felt slow to start and lagged behind real time.',
+  d:'Benchmarked WebView playback against native WebRTC playback over WHEP and moved the live view to the lower-latency path.',
+  r:'Lower live-view latency (measured figure to add)',s:['Flutter','Dart','WHEP','WebRTC'],pf:'Side-by-side screen recording of WebView vs WHEP.'},
+ {f:['ai','rt','mob'],tag:'Consulting · consumer AI',t:'AI beauty app on live video',
+  p:'A beauty app needed AI effects to run on the user\'s live camera feed without stutter.',
+  d:'Integrated a real-time video SDK with the AI pipeline in the mobile app and kept the camera path smooth on device.',
+  r:'Shipped real-time AI on video',s:['Real-time video SDK','AI','Mobile'],pf:'Short screen recording of the effect running live.'},
+ {f:['fde'],tag:'Consulting · healthcare association',t:'From a vague brief to a buildable plan',
+  p:'A state pharmacy association knew it needed a new member platform but not what it should contain.',
+  d:'Ran requirements discovery with their team and turned the conversations into a scoped product: modules, features and priorities ready for estimation.',
+  r:'8 modules, 28 features scoped',s:['Discovery','Requirements','Stakeholder workshops'],pf:'Anonymised module map from the discovery.'},
+ {f:['mob'],tag:'Side project · education',t:'Offline Telugu–English learning app',
+  p:'Learners with patchy connectivity need lessons that work without a network.',
+  d:'Built an installable progressive web app that caches lessons and progress for fully offline use.',
+  r:'Works fully offline',s:['PWA','Offline first','TypeScript'],pf:'Live link and repo.'},
+ {f:['rt'],tag:'Kastech · enterprise telecom',t:'Cloud phone system for businesses',
+  p:'Businesses needed HD calling and conferencing from their phones without desk hardware.',
+  d:'Built the calling core on PJSIP with HD voice and conferencing, plus real-time messaging over Socket.IO, FCM and APNS across products.',
+  r:'500+ business customers',s:['PJSIP','Conferencing','Socket.IO','APNS / FCM'],pf:'App store links and screenshots.'},
+ {f:['mob','fde'],tag:'Kastech · 2017 to 2024',t:'10+ client apps, requirements to store release',
+  p:'Clients in telehealth, fintech, education, telecom and enterprise needed apps delivered end to end.',
+  d:'Led delivery for a team of 8, integrated a field-sales app with Salesforce, built multi-level expense approvals, and set up CI/CD with GitLab CI, Fastlane and TestFlight.',
+  r:'Release cycle: 2 weeks to 3 days',s:['iOS','Swift','Salesforce','GitLab CI','Fastlane'],pf:'Live store links for all 14 apps are in the Shipped apps section below.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('cases');
+box.innerHTML=C.map(c=>`<article class="case${c.w?' wide':''}" data-f="${c.f.join(' ')}">
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3>
+  <dl class="pr"><dt>Problem</dt><dd>${esc(c.p)}</dd><dt>What I did</dt><dd>${esc(c.d)}${c.li?`<ul class="fl6">${c.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</dd></dl>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="result">${esc(c.r)}</div>
+  <div class="proof"><i></i><span>${esc(c.pf)}</span></div>
+  <div class="chips">${c.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ </div></article>`).join('');
+const bs=[...document.querySelectorAll('.filters button')];
+bs.forEach(b=>b.addEventListener('click',()=>{
+ const f=b.dataset.f;
+ bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ box.querySelectorAll('.case').forEach(a=>a.hidden=!(f==='all'||a.dataset.f.split(' ').includes(f)));
+}));
+
+const T=[
+ {w:'Bluelegos Technologies',r:'Senior Lead Engineer, onsite in Germany',a:2024.6,b:2027,c:'now',l:'Building access · VoIP · FDE'},
+ {w:'Forward Deployed Engineer program',r:'AWS, Python, SQL, DevOps, GenAI and agents',a:2026,b:2027,c:'learn',l:'Training'},
+ {w:'Kastech Software Solutions',r:'Lead Consultant',a:2020.1,b:2024.6,c:'',l:'Lead Consultant'},
+ {w:'Kastech Software Solutions',r:'Senior Software Engineer',a:2017.25,b:2020.1,c:'',l:'Senior SWE'},
+ {w:'Acquire Info Systems',r:'iOS Developer',a:2015.5,b:2017.25,c:'',l:'iOS Developer'}
+];
+const lo=2015,hi=2027,pc=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+document.getElementById('tl').innerHTML=T.map(t=>`<div class="row"><div class="who"><b>${esc(t.w)}</b><span>${esc(t.r)}</span></div>
+ <div class="track"><div class="bar ${t.c}" style="left:${pc(t.a)}%;width:${pc(t.b)-pc(t.a)}%">${esc(t.l)}</div></div></div>`).join('');
+
+const H={door:'Door panel: integrated door-entry and intercom hardware with the mobile apps, including camera pipelines and native device capabilities.',
+ sip:'Signalling: built the PJSIP-based VoIP module, handling SIP registration, INVITE and SDP media negotiation for HD calls.',
+ phone:'Resident app: iOS and Android apps that ring like a phone call and show live HD video from the door, with under 200 ms voice latency.',
+ ai:'AI call-health agent: my capstone, an agent that reads call logs and explains why a call failed. Building now.'};
+const hint=document.getElementById('hint');
+document.querySelectorAll('.hop').forEach(g=>{
+ const go=()=>{hint.textContent=H[g.dataset.k];document.querySelectorAll('.hop').forEach(x=>x.style.opacity=x===g?1:.55)};
+ g.style.cursor='pointer';g.addEventListener('click',go);
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.pkt').forEach((p,i)=>{
+  if(!('offsetDistance' in p.style)){p.style.display='none';return}
+  p.animate([{offsetDistance:'0%'},{offsetDistance:'100%'}],{duration:i===2?2600:1800,delay:i===1?900:0,iterations:Infinity,easing:'ease-in-out'});
+ });
+}
+
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const marks=['.head','.steps div','.capgrid>div','.flow','.skills>div','.contact .in>*','.case','.years'];
+marks.forEach(q=>document.querySelectorAll(q).forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',(i%6)*0.08+'s')}));
+document.querySelectorAll('.bar').forEach((b,i)=>b.style.setProperty('--d',i*0.15+'s'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.tl').forEach(e=>io.observe(e));
+if(!rm){
+ document.querySelectorAll('.figs strong[data-n]').forEach(el=>{
+  const n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now()+600,dur=1400;
+  const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)),v=Math.round(n*(1-(1-k)**3));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+ });
+}
+bs.forEach(b=>b.addEventListener('click',()=>{box.querySelectorAll('.case:not([hidden])').forEach((a,i)=>{a.classList.remove('in','rv');void a.offsetWidth;a.style.animationDelay=i*0.06+'s';a.classList.add('in')})}));
+
+const J=[
+ {y:'2011',t:'I started with circuits, not code',x:'B.Tech in Electrical and Electronics Engineering in Hyderabad. Signals, hardware and how electricity actually moves. That instinct for what happens on the wire never left.',b:'Hi, I\'m Sravan! I began as an electrical engineer, which is why I still love anything that talks to hardware.',p:'cap'},
+ {y:'2015',t:'My first iOS apps',x:'iOS Developer at Acquire Info Systems, right after college, building native iPhone apps in Objective-C and Swift.',b:'Right after my degree I became an iOS developer. That\'s where I fell for building apps people actually use.',p:'phone'},
+ {y:'2017',t:'Into real-time calling',x:'Senior Software Engineer at Kastech. Native iOS, real-time audio, video and messaging, and an enterprise cloud phone system on PJSIP that went on to serve 500+ business customers.',b:'At Kastech I built a cloud phone system. That\'s when real-time calling became my thing.',p:'call'},
+ {y:'2020',t:'Leading teams and owning delivery',x:'Lead Consultant. 10+ client apps from requirements to store release across telehealth, fintech, education and telecom. Ran a team of 8 and cut release cycles from 2 weeks to 3 days.',b:'Then I learned the other half: talking to clients and getting a whole team shipping.',p:'team'},
+ {y:'2024',t:'Onsite in Germany, at the customer\'s side',x:'Embedded with a building-access company in Germany. Door intercoms now place HD calls to residents\' phones with under 200 ms voice latency, and call-quality tickets dropped 60%. I also tracked down six stacked faults that froze live door-camera video.',b:'Now I sit with the customer in Germany. Press a door bell, your phone rings in HD.',p:'door'},
+ {y:'2026',t:'Forward Deployed Engineer, with AI',x:'Designing a German-first AI support agent for the installer hotline, covering 1,412 products. Alongside it, training in AWS, Python, SQL, DevOps and GenAI agents.',b:'Next chapter: pairing customer delivery with AI agents. I\'m building one right now.',p:'ai'},
+ {y:'Next',t:'Your team?',x:'Looking for Forward Deployed Engineer and AI Solutions Engineer roles in Germany, the EU or remote. EU Blue Card eligible.',b:'If you have a customer problem that needs an engineer in the room, let\'s talk!',p:'wave'}
+];
+const P={
+ cap:'<g class="flt"><path d="M40 70 l46 -20 l46 20 l-46 20z" fill="#0b0d14"/><path d="M58 78 v20 q28 14 56 0 v-20 l-28 12z" fill="#1a1f33"/><path d="M128 72 v26" stroke="#ff4a1c" stroke-width="3"/><circle cx="128" cy="100" r="5" fill="#ff4a1c"/></g>',
+ phone:'<g class="flt"><rect x="36" y="40" width="54" height="96" rx="10" fill="#0b0d14"/><rect x="41" y="48" width="44" height="80" rx="6" fill="#7d9bff"/><circle cx="63" cy="80" r="12" fill="#18c47a"/><path d="M57 78 q6 8 12 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M98 60 q12 12 0 24 M106 52 q20 20 0 40" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>',
+ call:'<g class="flt"><path d="M40 92 a36 36 0 0 1 72 0" stroke="#fff" stroke-width="8" fill="none"/><rect x="30" y="84" width="20" height="34" rx="8" fill="#ff4a1c"/><rect x="102" y="84" width="20" height="34" rx="8" fill="#ff4a1c"/><path d="M112 118 q0 18 -26 18" stroke="#fff" stroke-width="4" fill="none"/><circle cx="84" cy="136" r="6" fill="#fff"/></g>',
+ team:'<g class="flt"><circle cx="50" cy="70" r="14" fill="#ffe0c4"/><path d="M30 112 q20 -32 40 0z" fill="#fff"/><circle cx="90" cy="62" r="16" fill="#e0aa82"/><path d="M66 112 q24 -38 48 0z" fill="#ff4a1c"/><circle cx="128" cy="70" r="14" fill="#b57a52"/><path d="M108 112 q20 -32 40 0z" fill="#fff"/><text x="90" y="34" font-family="Space Grotesk" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">×8</text></g>',
+ door:'<g class="flt"><rect x="34" y="30" width="56" height="112" rx="8" fill="#c9d1e8"/><circle cx="62" cy="54" r="9" fill="#0b0d14"/><rect x="46" y="72" width="32" height="20" rx="3" fill="#1240e0"/><circle cx="62" cy="118" r="11" fill="#ff4a1c"/><rect x="98" y="40" width="40" height="8" fill="#0b0d14"/><rect x="98" y="48" width="40" height="8" fill="#dd0000"/><rect x="98" y="56" width="40" height="8" fill="#ffce00"/><text x="118" y="82" font-family="Inter" font-weight="600" font-size="11" fill="#fff" text-anchor="middle">Germany</text></g>',
+ ai:'<g class="flt"><circle cx="76" cy="80" r="40" fill="#ff4a1c"/><path d="M76 52 l7 20 l20 8 l-20 8 l-7 20 l-7 -20 l-20 -8 l20 -8z" fill="#fff"/><circle cx="118" cy="44" r="7" fill="#fff"/><circle cx="34" cy="122" r="5" fill="#fff"/></g>',
+ wave:'<g class="flt"><path d="M76 120 q-40 -26 -40 -52 a20 20 0 0 1 40 -6 a20 20 0 0 1 40 6 q0 26 -40 52z" fill="#ff4a1c"/></g>'
+};
+const chs=document.getElementById('chs'),dots=document.getElementById('dots');
+chs.innerHTML=J.map((c,i)=>`<article class="ch" data-i="${i}" tabindex="0"><span class="y">${esc(c.y)}</span><h3>${esc(c.t)}</h3><p>${esc(c.x)}</p></article>`).join('');
+dots.innerHTML=J.map(()=>'<i></i>').join('');
+const bx=document.getElementById('bubx'),bt=document.getElementById('bubt'),yr=document.getElementById('jyr'),pr=document.getElementById('prop'),arm=document.getElementById('arm'),all=document.querySelector('#me .all');
+let cur=-1,typer=0;
+const show=i=>{
+ if(i===cur||i<0||i>=J.length)return;cur=i;const c=J[i];
+ yr.textContent=c.y;bt.textContent=i===0?'Hi, I\'m Sravan':c.t;
+ pr.innerHTML=P[c.p];
+ [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+ chs.querySelectorAll('.ch').forEach((d,k)=>d.classList.toggle('on',k===i));
+ arm.classList.remove('go');all.classList.remove('jump');void arm.getBBox();arm.classList.add('go');all.classList.add('jump');
+ clearInterval(typer);
+ if(rm){bx.textContent=c.b;return}
+ let n=0;bx.textContent='';typer=setInterval(()=>{n+=2;bx.textContent=c.b.slice(0,n);if(n>=c.b.length)clearInterval(typer)},22);
+};
+const jio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+chs.querySelectorAll('.ch').forEach(c=>{jio.observe(c);c.addEventListener('click',()=>show(+c.dataset.i));c.addEventListener('keydown',e=>{if(e.key==='Enter')show(+c.dataset.i)})});
+document.getElementById('jprev').addEventListener('click',()=>show(Math.max(0,cur-1)));
+document.getElementById('jnext').addEventListener('click',()=>show(Math.min(J.length-1,cur+1)));
+show(0);
+
+const A=[
+ {n:'Snipdoo Home',c:'Smart building',d:'The mobile side of a door intercom system: answer door calls on your phone, see the visitor on camera and open the door from anywhere. Adds live IP camera views, a 48-hour call log with snapshots, and guest access by QR codes you can revoke at any time.',l:[['App Store','https://apps.apple.com/us/app/snipdoo-home/id1468782514']]},
+ {n:'KochMobile',c:'Smart building',d:'Turns a phone into a video intercom: see and talk to visitors at the door station, hands-free. On compatible installations it also controls building functions such as blinds, lifts and lighting.',l:[['App Store','https://apps.apple.com/ch/app/kochmobile-ren%C3%A9-koch-ag/id1393054948']]},
+ {n:'Xen Voice',c:'Telecom',d:'A cloud phone system for businesses: staff make and take HD VoIP calls on their smartphones instead of desk phones.',l:[],x:'No longer in the store'},
+ {n:'Sanar & Sanar Pro',c:'Healthcare',d:'A telehealth platform with one app for patients and one for doctors. Doctors offer video consultations and home visits, set their own schedules, manage appointments and follow patient feedback and performance reports.',l:[['Sanar Pro','https://apps.apple.com/us/app/sanar-pro/id1472184380?ls=1']]},
+ {n:'Health Beacon',c:'Healthcare',d:'A chronic-care platform that schedules at-home injections and monitors whether each dose was taken, so care teams can follow adherence.',l:[],x:'Private distribution'},
+ {n:'Employee Reimbursements',c:'Enterprise',d:'NYU Langone\'s expense app: employees submit and track expense reports from their phone, attach receipt photos and create or edit travel authorizations. Also covers accounting distribution changes, report history and expense analytics.',l:[['App Store','https://apps.apple.com/us/app/employee-reimbursements/id1527028717']]},
+ {n:'Suulas Sales App',c:'Enterprise',d:'A mobile app for sales teams that runs on Salesforce, letting reps manage their CRM conversations and customer records on the go.',l:[],x:'Private distribution'},
+ {n:'HKUST Apps',c:'Education',d:'Apps for students and staff at the Hong Kong University of Science and Technology, covering everyday academic and administrative tasks.',l:[],x:'Private distribution'},
+ {n:'Howard Mobile',c:'Education',d:'Howard University\'s official app: news, events and athletics, course schedules, grades and assignments, library catalogue search, campus maps and real-time shuttle tracking.',l:[['App Store','https://apps.apple.com/az/app/howardmobile/id569622216']]},
+ {n:'Align US',c:'Consumer',d:'Rate businesses on how well their values match yours, and discover ones that line up with your own. Anyone can browse; rating needs only an email sign-up.',l:[['iOS','https://apps.apple.com/us/app/alignus-app/id6443922930'],['Android','https://play.google.com/store/apps/details?id=com.righton']]},
+ {n:'Interpreter Marketplace',c:'Marketplace',d:'A marketplace for finding and hiring interpreters, filtered by language, price and availability.',l:[],x:'No longer in the store'},
+ {n:'Iisi Life Massager',c:'Marketplace',d:'Book a certified massage therapist to come to your home or workplace, on demand.',l:[],x:'No longer in the store'},
+ {n:'Xpress Jobs',c:'Marketplace',d:'A job portal that connects employers with job seekers, from posting a role to applying.',l:[],x:'Private distribution'},
+ {n:'Newter',c:'Consumer',d:'A social platform for sharing messages and images and taking part in communities.',l:[],x:'Discontinued'}
+];
+const AC={'Smart building':'#1240e0','Telecom':'#0b0d14','Healthcare':'#0f8a6a','Enterprise':'#5a3fd6','Education':'#c2410c','Consumer':'#ff4a1c','Marketplace':'#0e7490'};
+const ini=n=>n.replace(/&/g,'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+const al=document.getElementById('appl'),af=document.getElementById('af');
+al.innerHTML=A.map((a,i)=>`<article class="app rv" data-c="${esc(a.c)}" style="--d:${(i%4)*0.07}s"><div class="top2"><div class="ico" style="background:linear-gradient(145deg,${AC[a.c]}cc,${AC[a.c]})">${esc(ini(a.n))}</div><div><span class="cat">${esc(a.c)}</span><h3>${esc(a.n)}</h3></div></div><p>${esc(a.d)}</p><div class="links">${a.l.length?a.l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(''):`<span>${esc(a.x||'Private distribution')}</span>`}</div></article>`).join('');
+const cats=['All',...new Set(A.map(a=>a.c))];
+af.innerHTML=cats.map((c,i)=>`<button id="af-${i}" aria-pressed="${i===0}">${esc(c)}</button>`).join('');
+const abs=[...af.children];
+abs.forEach(b=>b.addEventListener('click',()=>{const c=b.textContent;abs.forEach(x=>x.setAttribute('aria-pressed',x===b));let k=0;
+ al.querySelectorAll('.app').forEach(a=>{const show=c==='All'||a.dataset.c===c;a.hidden=!show;if(show&&!rm){a.classList.remove('in');void a.offsetWidth;a.style.animationDelay=(k++)*0.05+'s';a.classList.add('in')}});
+ document.getElementById('appn').textContent=al.querySelectorAll('.app:not([hidden])').length;}));
+al.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}
+</script>
+</body>
+</html>
